@@ -1,0 +1,485 @@
+
+:root {
+    --background: #080808;
+    --surface: #111111;
+    --surface-light: #191919;
+    --red: #ff2020;
+    --orange: #ff781f;
+    --white: #ffffff;
+    --gray: #a0a0a0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--white);
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* NAVBAR */
+
+.navbar {
+    width: 100%;
+    min-height: 85px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0c0c0c;
+    border-bottom: 1px solid #252525;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+.navbar nav {
+    display: flex;
+    gap: 35px;
+}
+
+.navbar nav a {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--gray);
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: var(--red);
+}
+
+.nav-button {
+    padding: 11px 22px;
+    border: 1px solid var(--red);
+    color: var(--white);
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.nav-button:hover {
+    background: var(--red);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 650px;
+    padding: 100px 10%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 80% 50%, #35100b 0%, transparent 42%),
+        linear-gradient(120deg, #080808, #111111);
+}
+
+.hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    color: var(--orange);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(48px, 7vw, 85px);
+    line-height: 1.12;
+    font-weight: 800;
+}
+
+.hero h1 span,
+.section-heading h2 span,
+.about h2 span {
+    color: var(--red);
+}
+
+.hero-description {
+    max-width: 490px;
+    color: var(--gray);
+    font-size: 20px;
+    line-height: 1.6;
+    margin-top: 25px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.primary-button,
+.secondary-button {
+    display: inline-block;
+    padding: 15px 25px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: 0.3s;
+    text-align: center;
+}
+
+.primary-button {
+    background: linear-gradient(100deg, var(--red), var(--orange));
+    color: white;
+    border: none;
+}
+
+.primary-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #ff202044;
+}
+
+.secondary-button {
+    border: 1px solid #555;
+    color: white;
+}
+
+.secondary-button:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+}
+
+.hero-decoration {
+    position: absolute;
+    width: 480px;
+    height: 480px;
+    right: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+}
+
+.circle {
+    position: absolute;
+    border: 2px solid #ff202044;
+    border-radius: 50%;
+}
+
+.circle-one {
+    width: 350px;
+    height: 350px;
+    box-shadow: 0 0 50px #ff202018;
+}
+
+.circle-two {
+    width: 430px;
+    height: 430px;
+    border-color: #ff781f33;
+}
+
+.hero-symbol {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 220px;
+    font-weight: 800;
+    color: transparent;
+    -webkit-text-stroke: 3px var(--red);
+    text-shadow: 0 0 40px #ff202044;
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 25px;
+    right: 8%;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    color: #777;
+    letter-spacing: 2px;
+}
+
+/* SECCIONES */
+
+.section {
+    padding: 100px 10%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading h2,
+.about h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(30px, 5vw, 48px);
+    margin-bottom: 15px;
+}
+
+.section-heading > p:last-child {
+    color: var(--gray);
+    font-size: 18px;
+}
+
+/* NEON RACE */
+
+.product-card {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--surface);
+    border: 1px solid #292929;
+    overflow: hidden;
+}
+
+.game-art {
+    min-height: 330px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle, #4a1010, transparent 65%),
+        linear-gradient(135deg, #1a0808, #090909);
+    border-right: 1px solid #292929;
+}
+
+.game-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    color: var(--orange);
+    letter-spacing: 3px;
+}
+
+.game-art h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 55px;
+    line-height: 1.15;
+    margin-top: 20px;
+    text-align: center;
+    text-shadow: 0 0 25px #ff202066;
+}
+
+.game-art h3 span {
+    color: var(--red);
+}
+
+.game-art > p {
+    color: var(--gray);
+    letter-spacing: 3px;
+    font-size: 11px;
+    margin-top: 15px;
+}
+
+.product-info {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.status {
+    display: inline-block;
+    color: #ff8a36;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.product-info h3,
+.application-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 25px;
+    margin: 15px 0;
+}
+
+.product-info p,
+.application-card p {
+    color: var(--gray);
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.platform {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 5px 12px;
+    border: 1px solid #444;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.download-button {
+    width: 100%;
+}
+
+/* APLICACIONES */
+
+.applications {
+    background: #0d0d0d;
+}
+
+.application-card {
+    max-width: 650px;
+    margin: auto;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background: var(--surface);
+    border: 1px solid #292929;
+}
+
+.orion-icon {
+    width: 75px;
+    height: 75px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--orange);
+    color: var(--orange);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 40px;
+    box-shadow: 0 0 25px #ff781f22;
+}
+
+.developing {
+    color: #999;
+}
+
+/* NOSOTROS */
+
+.about {
+    padding: 110px 10%;
+    text-align: center;
+    background: #090909;
+}
+
+.about > p:last-child {
+    max-width: 650px;
+    margin: 20px auto 0;
+    color: var(--gray);
+    font-size: 19px;
+    line-height: 1.6;
+}
+
+/* FOOTER */
+
+footer {
+    min-height: 110px;
+    padding: 30px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    background: #050505;
+    border-top: 1px solid #252525;
+}
+
+footer p,
+footer > span {
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* MÓVILES */
+
+@media (max-width: 850px) {
+    .navbar {
+        padding: 20px 5%;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .navbar nav {
+        width: 100%;
+        order: 3;
+        justify-content: center;
+        gap: 18px;
+        flex-wrap: wrap;
+    }
+
+    .navbar nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 580px;
+        padding: 80px 7%;
+    }
+
+    .hero-decoration {
+        right: -180px;
+        opacity: 0.3;
+    }
+
+    .product-card {
+        grid-template-columns: 1fr;
+    }
+
+    .game-art {
+        border-right: none;
+        border-bottom: 1px solid #292929;
+    }
+
+    .section {
+        padding: 75px 7%;
+    }
+
+    footer {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+@media (max-width: 450px) {
+    .nav-button {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .application-card {
+        padding: 20px;
+        gap: 18px;
+    }
+
+    .orion-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 30px;
+    }
+}
